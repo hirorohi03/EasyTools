@@ -3,6 +3,7 @@ chcp 65001 > NUL
 set CURL_CMD=C:\Windows\System32\curl.exe -kL
 set PS_CMD=PowerShell -Version 5.1 -NoProfile -ExecutionPolicy Bypass
 set EASY_UV_DIR=%~dp0
+set PORTABLE_UV_VERSION=0.13.10
 
 where /Q uv
 if %ERRORLEVEL% equ 0 ( goto :EASY_UV_FOUND )
@@ -13,8 +14,8 @@ if not exist "%~dp0env\uv.exe" (
     if not exist "%~dp0env\" ( mkdir "%~dp0env" )
     echo https://github.com/astral-sh/uv
 
-	echo %CURL_CMD% -o %~dp0env\uv-x86_64-pc-windows-msvc.zip https://releases.astral.sh/github/uv/releases/download/0.12.5/uv-x86_64-pc-windows-msvc.zip
-	%CURL_CMD% -o %~dp0env\uv-x86_64-pc-windows-msvc.zip https://releases.astral.sh/github/uv/releases/download/0.12.5/uv-x86_64-pc-windows-msvc.zip
+	echo %CURL_CMD% -o %~dp0env\uv-x86_64-pc-windows-msvc.zip https://releases.astral.sh/github/uv/releases/download/!PORTABLE_UV_VERSION!/uv-x86_64-pc-windows-msvc.zip
+	%CURL_CMD% -o %~dp0env\uv-x86_64-pc-windows-msvc.zip https://releases.astral.sh/github/uv/releases/download/!PORTABLE_UV_VERSION!/uv-x86_64-pc-windows-msvc.zip
     if !ERRORLEVEL! neq 0 ( pause & endlocal & exit /b 1 )
 
 	echo %PS_CMD% Expand-Archive -Path %~dp0env\uv-x86_64-pc-windows-msvc.zip -DestinationPath "%~dp0env" -Force
@@ -34,7 +35,7 @@ set UV_TOOL_DIR=%EASY_UV_DIR%env\tools
 
 where /Q uv
 if %ERRORLEVEL% equ 0 ( goto :EASY_UV_FOUND )
-echo "[Error] UV をインストールできませんでした。手動で UV をインストールしてください。"
+echo "[Error] uv %PORTABLE_UV_VERSION% could not be installed. Please install it manually."
 pause & exit /b 1
 
 :EASY_UV_FOUND
