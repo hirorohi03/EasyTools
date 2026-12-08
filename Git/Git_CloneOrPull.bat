@@ -45,6 +45,11 @@ if exist %GIT_CLONE_OR_PULL_DIR%\ (
 	endlocal
 )
 
-echo git clone %GIT_CLONE_OR_PULL_URL% .\%GIT_CLONE_OR_PULL_DIR%
-git clone %GIT_CLONE_OR_PULL_URL% .\%GIT_CLONE_OR_PULL_DIR%
+if "%BRANCH_NAME%" neq "" (
+    echo git clone -b %BRANCH_NAME% %GIT_CLONE_OR_PULL_URL% .\%GIT_CLONE_OR_PULL_DIR%
+    git clone -b %BRANCH_NAME% %GIT_CLONE_OR_PULL_URL% .\%GIT_CLONE_OR_PULL_DIR%
+) else (
+    echo git clone %GIT_CLONE_OR_PULL_URL% .\%GIT_CLONE_OR_PULL_DIR%
+    git clone %GIT_CLONE_OR_PULL_URL% .\%GIT_CLONE_OR_PULL_DIR%
+)
 if %ERRORLEVEL% neq 0 ( pause & exit /b 1 )
